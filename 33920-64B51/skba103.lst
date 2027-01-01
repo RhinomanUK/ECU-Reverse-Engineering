@@ -21420,7 +21420,7 @@ ROM:DB15		 ldaa	 Timer_AC	 ; get timer
 ROM:DB17		 ldab	 #1		 ; B=1
 ROM:DB19		 lsra			 ; test	timer bit0
 ROM:DB1A		 bcc	 loc_DB20
-ROM:DB1C		 orab	 #2
+ROM:DB1C		 orab	 #2			
 ROM:DB1E		 bra	 loc_DB2C
 ROM:DB20 ; ---------------------------------------------------------------------------
 ROM:DB20
@@ -21481,12 +21481,12 @@ ROM:DB54		 cli
 ROM:DB55		 jmp	 0,x
 ROM:DB55 ; END OF FUNCTION CHUNK FOR JMP_TBL1_1
 ROM:DB55 ; ---------------------------------------------------------------------------
-ROM:DB57 JMP_TBL1:	 fdb $DFA1
-ROM:DB59		 fdb $E81A
-ROM:DB5B		 fdb $F2AD
-ROM:DB5D		 fdb $F994
+ROM:DB57 JMP_TBL1:	 fdb $DFA1		// 10.24ms
+ROM:DB59		 fdb $E81A			// 20.48ms
+ROM:DB5B		 fdb $F2AD			// 40.96ms
+ROM:DB5D		 fdb $F994			// 81.92ms
 ROM:DB5F ; ---------------------------------------------------------------------------
-ROM:DB5F
+ROM:DB5F // new function
 ROM:DB5F START:
 ROM:DB5F		 ldaa	 #$FF
 ROM:DB61		 staa	 P4DDR
@@ -21585,7 +21585,7 @@ ROM:DBE4		 beq	 loc_DBE9
 ROM:DBE6		 oim	 #$20, STATUS_D3 ; ' '
 ROM:DBE9
 ROM:DBE9 loc_DBE9:				 ; CODE	XREF: JMP_TBL1_1-3BDj
-ROM:DBE9		 coma
+ROM:DBE9		 coma+
 ROM:DBEA		 beq	 loc_DBE0
 ROM:DBEC		 inx
 ROM:DBED		 cpx	 #$1700
@@ -22060,7 +22060,7 @@ ROM:DFA1
 ROM:DFA1 ; =============== S U B R O U T I N E =======================================
 ROM:DFA1
 ROM:DFA1
-ROM:DFA1 JMP_TBL1_1:
+ROM:DFA1 // Tick_10_24ms:
 ROM:DFA1
 ROM:DFA1 ; FUNCTION CHUNK AT ROM:DB32 SIZE 00000025 BYTES
 ROM:DFA1 ; FUNCTION CHUNK AT ROM:DB84 SIZE 00000123 BYTES
@@ -23486,7 +23486,7 @@ ROM:E81A
 ROM:E81A ; =============== S U B R O U T I N E =======================================
 ROM:E81A
 ROM:E81A
-ROM:E81A CALC_IGN:
+ROM:E81A // Tick_20_48ms:
 ROM:E81A
 ROM:E81A ; FUNCTION CHUNK AT ROM:EA6F SIZE 00000039 BYTES
 ROM:E81A ; FUNCTION CHUNK AT ROM:EAAA SIZE 00000016 BYTES
@@ -25468,7 +25468,7 @@ ROM:F2AD
 ROM:F2AD ; =============== S U B R O U T I N E =======================================
 ROM:F2AD
 ROM:F2AD
-ROM:F2AD JMP_TBL1_3:
+ROM:F2AD //Tick_40_96:
 ROM:F2AD		 ldaa	 #%100		 ; get ADC_AN4
 ROM:F2AF		 jsr	 ADC_HNDLR
 ROM:F2B2		 ldab	 #$FF
@@ -26611,7 +26611,7 @@ ROM:F994
 ROM:F994 ; =============== S U B R O U T I N E =======================================
 ROM:F994
 ROM:F994
-ROM:F994 JMP_TBL1_4:
+ROM:F994 // Tick_81_92ms:
 ROM:F994		 tim	 #$40, STATUS_89 ; '@'
 ROM:F997		 bne	 loc_F9B7
 ROM:F999		 ldx	 #$140A
